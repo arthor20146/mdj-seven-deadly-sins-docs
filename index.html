@@ -163,7 +163,7 @@ page("presentation", "Présentation", [HOME], () => `
 <div class="cards">${Object.entries(CAMP).map(([k, c]) => `<a href="#camp-${k}" style="--c:${c.c}"><b>${c.name}</b><span>${D.roles.filter(r => r.camp === k).length} rôles</span></a>`).join("")}</div>
 ${table(["Camp", "Objectif", "Rôles"], Object.entries(CAMP).map(([k, c]) => [`<a href="#camp-${k}">${c.name}</a>`, esc(c.goal), D.roles.filter(r => r.camp === k).map(r => link(r.id)).join(", ")]))}
 <h2 id="en-bref">En bref</h2>
-<ul><li><b>37 rôles</b>, dont 2 répétables : le Chevalier Sacré (simple villageois) et le Démon Écarlate.</li><li>Chaque pouvoir s'utilise par clic droit sur son <b>objet de pouvoir</b>, ou avec <code>/sds pouvoir</code>.</li><li>Les 7 Péchés et Arthur reçoivent un <a href="#tresors-sacres">Trésor Sacré</a>.</li><li>Un <a href="#resource-pack">resource pack</a> donne une icône à chaque pouvoir, compatible Lunar et Badlion.</li><li>Meliodas peut <a href="#meliodas-demon">trahir son camp</a> quand Elizabeth est morte et qu'il a 3 kills.</li></ul>
+<ul><li><b>37 rôles</b>, dont 2 répétables : le Chevalier Sacré (simple villageois) et le Démon Écarlate.</li><li>Chaque pouvoir s'utilise par clic droit sur son <b>objet de pouvoir</b>, ou avec <code>/sds pouvoir</code>.</li><li>Les 7 Péchés et Arthur reçoivent un <a href="#tresors-sacres">Trésor Sacré</a>.</li><li>Un <a href="#resource-pack">resource pack</a> (OptiFine) ajoute une icône à chaque pouvoir sans toucher aux autres textures.</li><li>Meliodas peut <a href="#meliodas-demon">trahir son camp</a> quand Elizabeth est morte et qu'il a 3 kills.</li></ul>
 ${ct("tip", "Pour commencer", `Lis le <a href="#deroulement">déroulement d'une partie</a>, puis la page de ton camp. L'installation du serveur est expliquée <a href="#installation">ici</a>.`)}`);
 
 page("deroulement", "Déroulement d'une partie", [HOME], () => `
@@ -227,15 +227,16 @@ ${ct("tip", "Changer la composition", "Supprime la ligne d'un rôle pour le reti
 
 page("resource-pack", "Resource pack", [HOME, "Particularités"], () => `
 <h1>Resource pack</h1>
-<p class="lead">Une icône par pouvoir et une texture par Trésor Sacré, avec ou sans OptiFine.</p>
-<p>Chaque pouvoir utilise un objet vanilla différent et très rare en UHC, que le pack retexture. Il marche donc sur Lunar, Badlion et le client vanilla. Sans le pack, le jeu marche pareil : les objets gardent leur apparence d'origine.</p>
+<p class="lead">Une icône par pouvoir et une texture par Trésor Sacré, sans toucher aux textures normales.</p>
+<p>Le pack utilise la fonction CIT d'OptiFine (Custom Item Textures) : il reconnaît chaque objet à son nom exact, comme « Pouvoir : Full Counter » ou « Lostvayne ». Un vrai disque, une vraie épée en or ou une vraie houe gardent leur apparence vanilla, et le pack se combine avec n'importe quel pack PvP.</p>
+${ct("warning", "OptiFine nécessaire", "Les textures CIT demandent OptiFine, ou un client qui les lit. Sur Lunar et Badlion, c'est à tester. Sans prise en charge, les objets gardent leur apparence vanilla et le jeu marche pareil.")}
 <h2 id="installer-pack">Installer le pack</h2>
 <p>Pour l'imposer à tous, colle le lien direct du zip dans <code>server.properties</code> :</p>
 ${pre("resource-pack=https://github.com/…/releases/download/v1.0.0/SevenDeadlySinsUHC-Pack.zip")}
-<p>Sinon, chaque joueur met <code>SevenDeadlySinsUHC-Pack.zip</code>, sans le décompresser, dans son dossier de packs (Options → Packs de ressources → Ouvrir le dossier).</p>
+<p>Sinon, chaque joueur met <code>SevenDeadlySinsUHC-Pack.zip</code>, sans le décompresser, dans son dossier de packs (Options → Packs de ressources → Ouvrir le dossier), et le place au-dessus de son pack PvP.</p>
 <h2 id="objets">Objets des pouvoirs</h2>
-${table(["", "Rôle", "Objet retexturé"], D.roles.filter(r => r.item).map(r => [`<img class="px" src="${r.icon}" alt="">`, link(r.id), esc(r.item)]).map(r => r)).replace(/<td><img/g, '<td class="ico"><img')}
-${ct("warning", "Effet de bord", "Un vrai disque, une vraie selle ou une vraie étiquette trouvés en jeu auront aussi l'icône du pouvoir. Ces objets sont très rares en UHC.")}`);
+${table(["", "Rôle", "Objet de pouvoir"], D.roles.filter(r => r.item).map(r => [`<img class="px" src="${r.icon}" alt="">`, link(r.id), esc(r.item)]).map(r => r)).replace(/<td><img/g, '<td class="ico"><img')}
+`);
 
 const campPage = k => {
   const c = CAMP[k], rs = D.roles.filter(r => r.camp === k);
